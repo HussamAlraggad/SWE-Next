@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="SWE-Next: Scalable Real-World Software Engineering Tasks for Agents" />
+  <meta name="keywords" content="SWE-Next, R2E-Gym, SWE-Bench, SWE agent, code generation, software engineering, LLM, open-weight" />
+  <title>SWE-Next</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet" />
+  <link rel="stylesheet" href="./static/css/bulma.min.css" />
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css" />
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css" />
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
+  <link rel="stylesheet" href="./static/css/index.css" />
+
+  <style>
+    .key-contrib-card {
+      margin: 1.75rem auto 0;
+      padding: 1.8rem 1.8rem 1.4rem;
+      border-left: 6px solid #2f66f3;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
+      box-shadow: 0 10px 28px rgba(47, 102, 243, 0.10);
+    }
+    .key-contrib-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      color: #2f66f3;
+      font-weight: 700;
+      font-size: 1.95rem;
+    }
+    .key-contrib-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .key-contrib-item + .key-contrib-item {
+      margin-top: 1.15rem;
+    }
+    .key-contrib-icon {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: #2f66f3;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(47, 102, 243, 0.22);
+    }
+    .key-contrib-body strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: 1.15rem;
+      color: #1b2430;
+    }
+    .key-contrib-body p {
+      margin: 0;
+      color: #324155;
+      line-height: 1.55;
+    }
+    .filter-flow {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0.9rem;
+      margin: 1rem 0 0.9rem;
+      flex-wrap: wrap;
+    }
+    .filter-card {
+      flex: 1 1 190px;
+      min-width: 190px;
+      max-width: 235px;
+      padding: 1rem 1rem 0.9rem;
+      border: 1px solid #dbe7ff;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fbfdff 0%, #f3f7ff 100%);
+      box-shadow: 0 4px 14px rgba(47, 102, 243, 0.08);
+    }
+    .filter-card strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: #244a8f;
+      font-size: 1rem;
+      text-align: left;
+    }
+    .filter-card p {
+      margin: 0;
+      color: #415168;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      text-align: left;
+      text-justify: auto;
+      word-spacing: normal;
+    }
+    .filter-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7d91b3;
+      font-size: 1.35rem;
+      font-weight: 700;
+      padding: 0 0.15rem;
+    }
+    .filter-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+    .filter-chip {
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: #36527f;
+      font-size: 0.94rem;
+      border: 1px solid #d6e4ff;
+    }
+  </style>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+
+          <h1 class="title is-1 publication-title">
+            SWE-Next: Scalable Real-World Software Engineering<br />Tasks for Agents
+          </h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://dream233.github.io/" target="_blank" rel="noopener">Jiarong Liang</a><sup>1*</sup>&nbsp;&nbsp;
+              <a href="https://cogito233.github.io/" target="_blank" rel="noopener">Zhiheng Lyu</a><sup>1*</sup>&nbsp;&nbsp;
+              Zijie Liu<sup>2</sup>&nbsp;&nbsp;
+              Xiangchao Chen<sup>1</sup>&nbsp;&nbsp;
+              Ping Nie<sup>3</sup>&nbsp;&nbsp;
+              Kai Zou<sup>4</sup>&nbsp;&nbsp;
+              <a href="https://wenhuchen.github.io/" target="_blank" rel="noopener">Wenhu Chen</a><sup>1†</sup>
+            </span>
+          </div>
+
+          <div class="is-size-6 publication-authors" style="margin-top: 0.4rem;">
+            <span class="author-block"><sup>1</sup>University of Waterloo</span>&nbsp;&nbsp;
+            <span class="author-block"><sup>2</sup>University of North Carolina at Chapel Hill</span>
+          </div>
+          <div class="is-size-6 publication-authors" style="margin-top: 0.2rem;">
+            <span class="author-block"><sup>3</sup>Independent</span>&nbsp;&nbsp;
+            <span class="author-block"><sup>4</sup>Netmind.ai</span>
+          </div>
+          <div class="is-size-7 publication-authors" style="margin-top: 0.25rem; color: #6b7280;">
+            <span class="author-block"><sup>*</sup>Equal contribution</span>&nbsp;&nbsp;
+            <span class="author-block"><sup>†</sup>Corresponding author</span>
+          </div>
+          <div class="is-size-7 publication-authors" style="margin-top: 0.2rem; color: #6b7280;">
+            <span class="author-block">Corresponding to: jiarongliangcs@gmail.com, wenhu.chen@uwaterloo.ca</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2603.20691" target="_blank" rel="noopener"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/TIGER-AI-Lab/SWE-Next" target="_blank" rel="noopener"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://huggingface.co/datasets/TIGER-Lab/SWE-Next-SFT-Trajectories" target="_blank" rel="noopener"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><img class="hf-icon" src="./static/images/huggingface_logo.svg" alt="HF" /></span>
+                  <span>SFT Trajs</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://huggingface.co/datasets/TIGER-Lab/SWE-Next" target="_blank" rel="noopener"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><img class="hf-icon" src="./static/images/huggingface_logo.svg" alt="HF" /></span>
+                  <span>Dataset</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://huggingface.co/TIGER-Lab/SWE-Next-7B" target="_blank" rel="noopener"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><img class="hf-icon" src="./static/images/huggingface_logo.svg" alt="HF" /></span>
+                  <span>Model 7B</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://huggingface.co/TIGER-Lab/SWE-Next-14B" target="_blank" rel="noopener"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><img class="hf-icon" src="./static/images/huggingface_logo.svg" alt="HF" /></span>
+                  <span>Model 14B</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#results" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-chart-bar"></i></span>
+                  <span>Results</span>
+                </a>
+              </span>
+            </div>
+          </div>
+
+          <!-- Teaser figure -->
+          <div style="margin-top: 1.5rem;">
+            <figure class="image">
+              <img
+                src="./static/images/teaser.png"
+                alt="SWE-Next overview"
+                loading="lazy"
+                style="display: block; margin: 0 auto; width: 92%; max-width: 960px; height: auto;
+                       border-radius: 10px; box-shadow: 0 4px 24px rgba(0,0,0,0.10);"
+              />
+              <figcaption style="max-width: 960px; margin: 0.95rem auto 0; text-align: center; color: #5d6f89; font-size: 1rem; line-height: 1.65;">
+                <strong style="color: #425a7a;">Figure 1:</strong>
+                End-to-end overview of SWE-Next. Starting from real repositories and merged pull requests, we execute tests on base/merged commit pairs to retain verifiable instances, amortize environment setup via reusable quarter profiles, and package validated tasks for trajectory collection and post-training.
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Abstract ==================== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 section-title">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Executable software engineering data is valuable for training SWE agents, 
+            but scaling it remains difficult for two reasons: only a small fraction of 
+            real repository changes yield verifiable, high-signal task instances, 
+            and naively building repository-specific environments quickly becomes 
+            the dominant systems cost. We present <strong>SWE-Next</strong>, an execution-grounded 
+            framework for scalable SWE task and trajectory collection. On the data side, 
+            SWE-Next mines real merged pull requests, executes candidate base/merged 
+            commit pairs, and retains only those that produce strict test improvements without regressions, 
+            yielding self-verifying instances. It also applies strict submission gating so that 
+            collected trajectories remain evidence-driven rather than speculative. On the systems side, 
+            SWE-Next introduces reusable <strong>repo-quarter profiles</strong>, which reuse the same environment 
+            across nearby commits in time while keeping each task run separate and reproducible. 
+            Using only <strong>30 hours</strong> and <strong>639 GB</strong> of environment storage, 
+            SWE-Next processes 3,971 seed repositories and 102,582 candidate commit 
+            pairs mined from real merged PRs to construct a dataset of 2,308 self-verifying instances. 
+            Experiments show that SWE-Next improves downstream pass@1 with fewer or comparable training 
+            trajectories, indicating that its gains come not from a stronger trajectory generator, 
+            but from higher-signal execution-grounded supervision and more efficient data collection.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Key Contributions ==================== -->
+<section class="section" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="key-contrib-card">
+          <div class="key-contrib-header">
+            <span>🚀</span>
+            <span>Key Contributions</span>
+          </div>
+
+          <div class="key-contrib-item">
+            <div class="key-contrib-icon">
+              <i class="fas fa-code-branch"></i>
+            </div>
+            <div class="key-contrib-body">
+              <strong>SWE-Next Framework</strong>
+              <p>
+                An execution-grounded framework that turns real
+                merged-PR commits into self-verifying SWE tasks and pairs them with high-signal
+                trajectory collection defaults such as strict submission gating.
+              </p>
+            </div>
+          </div>
+
+          <div class="key-contrib-item">
+            <div class="key-contrib-icon">
+              <i class="fas fa-layer-group"></i>
+            </div>
+            <div class="key-contrib-body">
+              <strong>Repo-Quarter Profiles</strong>
+              <p>
+                A reusable environment mechanism
+                that amortizes build and storage cost across temporally nearby commits, substantially
+                reducing resource requirements and accelerating large-scale executable SWE data collection.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== Pipeline ==================== -->
+<section class="section" id="pipeline">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 section-title">Pipeline Overview</h2>
+        <div class="content has-text-justified">
+          <h3 class="title is-4">Repo-Quarter Profiles</h3>
+          <p>
+            SWE-Next reduces environment cost by reusing one shared runtime per repository-quarter instead
+            of rebuilding a full Docker image for every commit pair. For each repository, commits are mapped
+            to a coarse-grained <em>repo-quarter profile</em>, and we build a reusable environment that contains
+            only the stable dependency layer, including system packages, Python, and cached dependencies,
+            while keeping repository source code outside the image. At execution time, the commit-specific
+            snapshot is mounted read-only and copied into a writable workspace, so runs stay isolated while
+            still supporting normal testing and diff-based editing. If a shared quarter environment fails for
+            a rare case, SWE-Next falls back to a per-commit environment; in our final retained instances,
+            this happened only once (0.04%).
+          </p>
+
+          <p>
+            This amortizes the expensive build-and-validation cost, <strong>reducing storage from terabytes to hundreds of 
+            gigabytes and cutting build time from days to hours.</strong>
+          </p>
+
+          <figure class="image" style="margin-top: 1rem;">
+            <img
+              src="./static/images/env_profile.png"
+              alt="Repo-quarter profile mechanism"
+              loading="lazy"
+              style="display: block; margin: 0 auto; width: 88%; height: auto;
+                     border-radius: 10px; border: 1px solid #e5e7eb;
+                     box-shadow: 0 4px 18px rgba(0,0,0,0.06);"
+            />
+            <figcaption style="max-width: 900px; margin: 0.95rem auto 0; text-align: center; color: #5d6f89; font-size: 1rem; line-height: 1.65;">
+              <strong style="color: #425a7a;">Figure 2:</strong>
+              Reusable repo-quarter environments in SWE-Next. A shared quarter-level runtime is reused across
+              many commit-specific checkouts, with fallback to per-commit builds only when necessary.
+            </figcaption>
+          </figure>
+
+          <figure class="image" style="margin-top: 1.5rem;">
+            <img
+              src="./static/images/table1.png"
+              alt="Environment size and scaling comparison"
+              loading="lazy"
+              style="display: block; margin: 0 auto; width: 80%; height: auto;
+                     border-radius: 10px; border: 1px solid #e5e7eb;
+                     box-shadow: 0 4px 18px rgba(0,0,0,0.06);"
+            />
+          </figure>
+          <div class="content has-text-justified" style="margin-top: 0.9rem;">
+            <p>
+              With the help of <em>repo-quarter profiles</em>, SWE-Next substantially reduces both storage
+              cost and end-to-end collection time compared with prior executable SWE pipelines at comparable
+              repository scale.
+            </p>
+          </div>
+
+          <h3 class="title is-4" style="margin-top: 5rem;">Execution-Grounded Data Filtering</h3>
+          <p>
+            SWE-Next filters candidate data in three stages. We first keep repositories with stable Python
+            test setups, then discard oversized or irrelevant commits before execution, and finally run the
+            same test command on both base and merged commits. Only <em>NEW_COMMIT_BETTER</em> pairs that
+            improve at least one test without regressions are retained as self-verifying instances.
+          </p>
+
+          <div class="filter-flow">
+            <div class="filter-card">
+              <strong>Repository Filter</strong>
+              <p>Keep active Python repositories with usable test suites and reproducible container setups.</p>
+            </div>
+            <div class="filter-arrow">→</div>
+            <div class="filter-card">
+              <strong>Commit Pre-Filter</strong>
+              <p>Drop large, doc-only, and weak-signal commits before spending execution budget.</p>
+            </div>
+            <div class="filter-arrow">→</div>
+            <div class="filter-card">
+              <strong>Execution Filter</strong>
+              <p>Execute both commits and keep only strict test improvements with no regressions.</p>
+            </div>
+          </div>
+
+
+          <h3 class="title is-4" style="margin-top: 5rem;">Repository Coverage</h3>
+          <p>
+            The repositories span a wide range of Python domains, from web frameworks and data science
+            libraries to developer tooling and scientific computing.
+          </p>
+
+          <figure class="image" style="margin-top: 1rem;">
+            <img
+              src="./static/images/repo_domain_pie.png"
+              alt="Repository domain distribution"
+              loading="lazy"
+              style="display: block; margin: 0 auto; width: 70%; height: auto;
+                     border-radius: 10px; border: 1px solid #e5e7eb;
+                     box-shadow: 0 4px 18px rgba(0,0,0,0.06);"
+            />
+            <figcaption style="max-width: 900px; margin: 0.95rem auto 0; text-align: center; color: #5d6f89; font-size: 1rem; line-height: 1.65;">
+              <strong style="color: #425a7a;">Figure 3:</strong>
+              Domain composition of the 3,971 seeded repositories, inferred from GitHub repository topics and
+              descriptions. The corpus spans diverse software domains.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Results ==================== -->
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full">
+        <h2 class="title is-3 section-title">Experiment Results</h2>
+
+        <h3 class="title is-4" style="margin-top: 3rem;">Main Results</h3>
+        <div class="content has-text-centered">
+          <p>
+            SWE-Next achieves higher pass@1 than prior
+            trajectory-collection pipelines, while remaining competitive with substantially larger models.
+          </p>
+        </div>
+
+        <figure class="image" style="margin-top: 1.5rem;">
+          <img
+            src="./static/images/table2.png"
+            alt="Ablation and comparison results"
+            loading="lazy"
+            style="display: block; margin: 0 auto; width: 80%; height: auto;
+                   border-radius: 10px; border: 1px solid #e5e7eb;
+                   box-shadow: 0 4px 18px rgba(0,0,0,0.06);"
+          />
+        </figure>
+
+        <h3 class="title is-4" style="margin-top: 5rem;">Failure Analysis</h3>
+        <div class="content has-text-justified">
+          <p>
+            Most failed runs are still substantive debugging attempts rather than infrastructure breakdowns.
+            Residual environment or harness failures are rare, while the dominant bottleneck is patch quality:
+            agents often reach the right subsystem and produce plausible edits, but still miss a semantic
+            detail or edge case required to satisfy the full target test set.
+          </p>
+        </div>
+
+        <div style="max-width: 760px; margin: 1rem auto 0;">
+          <table class="table is-fullwidth is-striped is-hoverable" style="border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.06);">
+            <thead>
+              <tr style="background: #f7faff;">
+                <th style="color: #425a7a;">Failure Type</th>
+                <th style="color: #425a7a; text-align: right;">% of Failures</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Residual env/harness</td>
+                <td style="text-align: right;">2.4%</td>
+              </tr>
+              <tr>
+                <td>Search/localization</td>
+                <td style="text-align: right;">8.7%</td>
+              </tr>
+              <tr>
+                <td>Patch quality</td>
+                <td style="text-align: right;">75.7%</td>
+              </tr>
+              <tr>
+                <td>Submit gating / no valid diff</td>
+                <td style="text-align: right;">13.2%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content has-text-justified" style="margin-top: 1rem;">
+          <p>
+            Among failed runs, 86.0% execute at least one test command, 67.2% run a reproduction script,
+            and 86.8% edit repository files. This indicates that failures are usually meaningful attempts
+            rather than empty rollouts, and that the main challenge remains reliable bug fixing rather than
+            simply getting the environment to run.
+          </p>
+        </div>
+
+
+
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== BibTeX ==================== -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@misc{liang2026swenextscalablerealworldsoftware,
+      title={SWE-Next: Scalable Real-World Software Engineering Tasks for Agents},
+      author={Jiarong Liang and Zhiheng Lyu and Zijie Liu and Xiangchao Chen and Ping Nie and Kai Zou and Wenhu Chen},
+      year={2026},
+      eprint={2603.20691},
+      archivePrefix={arXiv},
+      primaryClass={cs.SE},
+      url={https://arxiv.org/abs/2603.20691},
+}</code></pre>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="https://github.com/TIGER-AI-Lab/SWE-Next" target="_blank" rel="noopener">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This page is built from the
+            <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener">Nerfies template</a>.
+            Please link back to the original template in the footer if you reuse it.
+          </p>
+          <p>
+            This website is licensed under a
+            <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">
+              Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

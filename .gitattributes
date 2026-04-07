@@ -1,0 +1,8 @@
+outputs/all_new_commit_better_pr.jsonl filter=lfs diff=lfs merge=lfs -text
+*.jsonl filter=lfs diff=lfs merge=lfs -text
+*.jsonl.bak* filter=lfs diff=lfs merge=lfs -text
+runs/**/*.log filter=lfs diff=lfs merge=lfs -text
+outputs/**/*.log filter=lfs diff=lfs merge=lfs -text
+run_logs/**/*.log filter=lfs diff=lfs merge=lfs -text
+packages_with_stars.csv filter=lfs diff=lfs merge=lfs -text
+*.pdf filter=lfs diff=lfs merge=lfs -text
