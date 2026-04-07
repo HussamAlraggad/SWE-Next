@@ -138,6 +138,12 @@ Or skip this step and use the pre-collected trajectories from HuggingFace (downl
 
 ### Step 2 — SFT Training
 
+Clone [LlamaFactory](https://github.com/hiyouga/LLaMA-Factory) into the project root first:
+
+```bash
+git clone https://github.com/hiyouga/LLaMA-Factory.git LlamaFactory
+```
+
 Install LlamaFactory dependencies, then train (run from the project root):
 
 ```bash
