@@ -11,7 +11,7 @@ dependencies = [
     "pydantic>=2.9.2",
     "matplotlib>=3.9.2",
     "numpy>=2.1.1",
-    "datasets==2.19",
+    "datasets==5.0.1",
     "ipython>=8.27.0",
     "pygments>=2.18.0",
     "flask>=3.0.3",
